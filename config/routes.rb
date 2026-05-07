@@ -1,10 +1,13 @@
-Rails.application.routes.draw do
-  root "users#new"
-  # acessa a parte de cadastro
-  get "/signup", to: "users#new"
-  # processa o cadatro
-  post "/users", to: "users#create"
+  Rails.application.routes.draw do
+    devise_for :users
 
+    # rotas cursos e aulas 
+    resources :courses do
+      resources :lessons, only: [:index, :create, :update, :destroy]
+    end 
 
-  get "up" => "rails/health#show", as: :rails_health_check
-end
+    # pagina inicial
+    root "courses#index"
+    
+    get "up" => "rails/health#show", as: :rails_health_check
+  end

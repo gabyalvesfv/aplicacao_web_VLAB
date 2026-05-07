@@ -1,6 +1,7 @@
 class Course < ApplicationRecord
   # todo curso pertence a um usuário criador
   belongs_to :creator, class_name: "User"
+  has_many :lessons, dependent: :destroy
 
   # tudo isso é obrigatorio 
   validates :name, presence: true
