@@ -1,6 +1,8 @@
   Rails.application.routes.draw do
     get "courses/index"
-    devise_for :users
+    devise_for :users, controllers: {
+      sessions: 'users/sessions'
+    }
 
     # rotas cursos e aulas 
     resources :courses do

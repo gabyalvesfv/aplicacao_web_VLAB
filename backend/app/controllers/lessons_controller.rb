@@ -8,8 +8,8 @@ class LessonsController < ApplicationController
 
     # aulas de um curso
     def index 
-        @lessons = @course.lessons
-        render json: @lessons 
+        @lessons = current_user.courses.includes(:lessons)
+        render json: @lessons, include: :lessons
     end
 
     # cria aula 

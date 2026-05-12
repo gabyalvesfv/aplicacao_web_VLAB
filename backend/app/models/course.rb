@@ -1,6 +1,6 @@
 class Course < ApplicationRecord
   # todo curso pertence a um usuário criador
-  belongs_to :creator, class_name: "User"
+  belongs_to :creator, class_name: "User", foreign_key: "creator_id"
   has_many :lessons, dependent: :destroy
 
   # tudo isso é obrigatorio 
@@ -19,6 +19,11 @@ class Course < ApplicationRecord
   end
 
   def created_by?(user)
-    user == self.creator
+    # verifica se o id do criador do curso é o mesmo id do usuário logado
+    self.creator_id == user.id
+  end
+
+  def lessons_count
+    lessons.count
   end
 end
